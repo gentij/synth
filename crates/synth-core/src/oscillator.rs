@@ -23,11 +23,25 @@ pub struct SineOscillator {
 }
 
 impl SineOscillator {
+    /// Returns the oscillator to phase zero.
+    pub fn reset(&mut self) {
+        self.phase_cycles = 0.0;
+    }
+
     /// Fills `output` starting at the current phase and saves the phase of
     /// the next sample. An empty buffer leaves the phase unchanged.
     ///
-    /// The caller supplies a nonnegative frequency and a positive sample rate.
+    /// The sample rate must be finite and positive. The frequency must be
+    /// finite, greater than zero, and below half the sample rate. Other inputs
+    /// produce silence and leave the phase unchanged.
     pub fn render(&mut self, frequency_hz: f32, sample_rate_hz: f32, output: &mut [f32]) {
+        let nyquist_hz = sample_rate_hz * 0.5;
+        let frequency_is_in_range = frequency_hz > 0.0 && frequency_hz < nyquist_hz;
+        if !sample_rate_hz.is_finite() || !frequency_is_in_range {
+            output.fill(0.0);
+            return;
+        }
+
         let phase_step = frequency_hz / sample_rate_hz;
 
         for sample in output {
@@ -46,8 +60,8 @@ mod tests {
     fn wrapping_keeps_the_fractional_phase() {
         let mut oscillator = SineOscillator::default();
 
-        // Two steps of three quarters of a cycle leave half a cycle.
-        oscillator.render(3.0, 4.0, &mut [0.0; 2]);
+        // Four steps of three eighths of a cycle leave half a cycle.
+        oscillator.render(3.0, 8.0, &mut [0.0; 4]);
 
         assert_eq!(oscillator.phase_cycles, 0.5);
     }
