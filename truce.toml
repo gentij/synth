@@ -12,3 +12,12 @@ category = "instrument"
 fourcc = "SPrb"
 au_tag = "Synthesizer"
 vst3_subcategory = "Synth"
+
+[[plugin]]
+name = "Wavetable Synth"
+bundle_id = "wavetable-synth"
+crate = "synth-instrument"
+category = "instrument"
+fourcc = "WSyn"
+au_tag = "Synthesizer"
+vst3_subcategory = "Synth"

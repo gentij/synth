@@ -62,6 +62,17 @@ REAPER 7.86 x64 loaded the VST3 editor and played MIDI and Gain automation throu
 
 The [oscillator module](crates/synth-core/src/oscillator.rs) contains the phase-zero sine renderer and the oscillator that carries phase between buffers. [`lib.rs`](crates/synth-core/src/lib.rs) exposes both through `synth_core`. Run `cargo test -p synth-core` to check the engine, or `cargo run -p synth-core --example render_wav` to write a one-second A4 tone to `target/sine.wav`.
 
+## Run the product instrument
+
+```sh
+cargo run --release --locked --bin wavetable-synth-standalone -- --qwerty-keys
+cargo truce build --vst3 -p synth-instrument --target-cpu baseline
+```
+
+Use **Play A4** in standalone, or send a MIDI note in either host. The instrument uses the shared sine oscillator. MIDI currently gates a fixed 440 Hz tone at audio-block boundaries. Note pitch and exact event timing are part of SYN-06.
+
+The product identity is `dev.synthproject.wavetable-synth` and the Gain parameter ID is `1`. Keep these IDs stable so DAWs can recall the instrument and its automation. The VST3 bundle is `target/bundles/Wavetable Synth.vst3`.
+
 The [task workbook](docs/v1-backlog.xlsx) covers the path from this probe to a V1 release. Each row has dependencies, suggested steps, acceptance criteria and a place for review evidence.
 
 ## Routine checks

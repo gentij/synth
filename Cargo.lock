@@ -1851,6 +1851,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "synth-instrument"
+version = "0.1.0"
+dependencies = [
+ "synth-core",
+ "truce",
+ "truce-egui",
+ "truce-standalone",
+ "truce-test",
+ "truce-vst3",
+]
+
+[[package]]
 name = "thiserror"
 version = "1.0.69"
 source = "registry+https://github.com/rust-lang/crates.io-index"
