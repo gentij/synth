@@ -58,9 +58,9 @@ The standalone's **Play test tone** button produced sound on the Razer Game outp
 
 REAPER 7.86 x64 loaded the VST3 editor and played MIDI and Gain automation through the Razer Game output at 48 kHz over WASAPI. A Gain-knob gesture recorded in Touch mode saved 90 points. All 90 returned when the project reopened and drove Gain during playback in Read. A second instance independently recalled its 0.625 Gain setting.
 
-## Start the engine
+## Synthesis engine
 
-After the platform decision in **P0-06**, start **SYN-01** in [the engine crate](crates/synth-core/src/lib.rs). Render a sine into a caller-provided buffer starting at phase zero. At 100 Hz and 48 kHz, one cycle occupies 480 samples. Test samples 0, 120, 240 and 360 against 0, 1, 0 and −1 with a tolerance of 0.0001. Run `cargo test -p synth-core`.
+The [oscillator module](crates/synth-core/src/oscillator.rs) contains the phase-zero sine renderer and the oscillator that carries phase between buffers. [`lib.rs`](crates/synth-core/src/lib.rs) exposes both through `synth_core`. Run `cargo test -p synth-core` to check the engine, or `cargo run -p synth-core --example render_wav` to write a one-second A4 tone to `target/sine.wav`.
 
 The [task workbook](docs/v1-backlog.xlsx) covers the path from this probe to a V1 release. Each row has dependencies, suggested steps, acceptance criteria and a place for review evidence.
 
